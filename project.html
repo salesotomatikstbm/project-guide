@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Projects - Step by Step Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --accent: #4B8BBE;
+            --light: #f7f7f7;
+            --dark: #333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --code-bg: #282c34;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: var(--secondary);
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: var(--accent);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .content-section {
+            background-color: #ffffff;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .content-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: #F8F8F2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            margin: 20px 0;
+            line-height: 1.5;
+            position: relative;
+            border-left: 4px solid var(--secondary);
+        }
+
+        pre::before {
+            content: "Python";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 0 0 0 8px;
+        }
+
+        code {
+            background-color: transparent;
+            color: #F8F8F2;
+            padding: 0;
+        }
+
+        pre code {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .step {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .step-number {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .concepts-used {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .concept-tag {
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .tip-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .output-sample {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 3px solid var(--secondary);
+            font-family: 'Courier New', monospace;
+        }
+
+        .instruction-box {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .instruction-title {
+            font-weight: bold;
+            color: var(--warning);
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            .content-section { padding: 20px; }
+            pre { font-size: 0.9rem; padding: 15px; }
+            header { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-project-diagram"></i> Python Projects</h1>
+            <p class="subtitle">Step-by-Step Building Instructions</p>
+        </header>
+
+        <!-- Introduction -->
+        <div class="content-section">
+            <h2><i class="fas fa-info-circle"></i> How to Use This Guide</h2>
+            <p>Follow these step-by-step instructions to build each project. Complete each step before moving to the next one!</p>
+            
+            <div class="instruction-box">
+                <div class="instruction-title">📋 Instructions:</div>
+                <ol>
+                    <li>Read the entire step first</li>
+                    <li>Write the code for that step</li>
+                    <li>Test your code</li>
+                    <li>Fix any errors before moving to next step</li>
+                    <li>Don't skip steps!</li>
+                </ol>
+            </div>
+
+            <div class="concepts-used">
+                <span class="concept-tag">Variables</span>
+                <span class="concept-tag">Data Types</span>
+                <span class="concept-tag">Input/Output</span>
+                <span class="concept-tag">Conditional Statements</span>
+                <span class="concept-tag">Loops</span>
+                <span class="concept-tag">Functions</span>
+                <span class="concept-tag">Lists & Dictionaries</span>
+            </div>
+        </div>
+
+        <!-- Project 1: Currency Converter -->
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h2 class="project-title">1. Currency Converter</h2>
+            </div>
+            
+            <p><strong>Objective:</strong> Create a program that converts between different currencies using fixed exchange rates.</p>
+            
+            <div class="concepts-used">
+                <span class="concept-tag">Variables</span>
+                <span class="concept-tag">Dictionaries</span>
+                <span class="concept-tag">Input/Output</span>
+                <span class="concept-tag">Conditional Statements</span>
+                <span class="concept-tag">Loops</span>
+            </div>
+
+            <h3><i class="fas fa-list-ol"></i> Step-by-Step Instructions:</h3>
+            
+            <div class="step">
+                <h4><span class="step-number">1</span> Create the main function and exchange rates</h4>
+                <p>Start by creating a function and defining exchange rates in a dictionary:</p>
+                <pre><code>def currency_converter():
+    # Exchange rates (fixed)
+    exchange_rates = {
+        'USD': 1.0,
+        'EUR': 0.85,
+        'GBP': 0.75,
+        'INR': 74.5,
+        'JPY': 110.0
+    }</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">2</span> Add program title and main loop</h4>
+                <p>Display the program title and create a while loop to keep the program running:</p>
+                <pre><code>    print("=== CURRENCY CONVERTER ===")
+    
+    while True:
+        print("\nAvailable currencies: USD, EUR, GBP, INR, JPY")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">3</span> Get user input for amount</h4>
+                <p>Ask the user to enter the amount and check if it's a valid number:</p>
+                <pre><code>        # Get amount input
+        amount_input = input("Enter amount: ")
+        if amount_input.replace('.', '').isdigit():
+            amount = float(amount_input)
+        else:
+            print("Error: Please enter a valid number!")
+            continue</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">4</span> Get currency inputs and validate</h4>
+                <p>Ask for source and target currencies, then check if they exist in our dictionary:</p>
+                <pre><code>        # Get currencies
+        from_curr = input("From currency: ").upper()
+        to_curr = input("To currency: ").upper()
+        
+        # Check if currencies are valid
+        if from_curr not in exchange_rates:
+            print(f"Error: Currency '{from_curr}' not supported!")
+            continue
+            
+        if to_curr not in exchange_rates:
+            print(f"Error: Currency '{to_curr}' not supported!")
+            continue</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">5</span> Perform currency conversion</h4>
+                <p>Convert the amount through USD as the base currency:</p>
+                <pre><code>        # Convert currency
+        amount_in_usd = amount / exchange_rates[from_curr]
+        converted_amount = amount_in_usd * exchange_rates[to_curr]</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">6</span> Display result and ask to continue</h4>
+                <p>Show the conversion result and ask if user wants another conversion:</p>
+                <pre><code>        # Display result
+        print(f"\n{amount} {from_curr} = {converted_amount:.2f} {to_curr}")
+        
+        # Ask to continue
+        again = input("\nConvert another? (y/n): ")
+        if again.lower() != 'y':
+            print("Thank you for using Currency Converter!")
+            break
+
+# Run the converter
+currency_converter()</code></pre>
+            </div>
+            
+            <div class="tip-box">
+                <div class="tip-title">💡 Testing Tips:</div>
+                <ul>
+                    <li>Test with 100 USD to EUR - should give 85.00 EUR</li>
+                    <li>Test with invalid currency names</li>
+                    <li>Test with text instead of numbers for amount</li>
+                    <li>Make sure the program continues after errors</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Project 2: Login System -->
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-icon">
+                    <i class="fas fa-user-lock"></i>
+                </div>
+                <h2 class="project-title">2. Login System</h2>
+            </div>
+            
+            <p><strong>Objective:</strong> Create a secure login system with username/password validation.</p>
+            
+            <div class="concepts-used">
+                <span class="concept-tag">Dictionaries</span>
+                <span class="concept-tag">Conditional Statements</span>
+                <span class="concept-tag">Nested Loops</span>
+                <span class="concept-tag">Input/Output</span>
+            </div>
+
+            <h3><i class="fas fa-list-ol"></i> Step-by-Step Instructions:</h3>
+            
+            <div class="step">
+                <h4><span class="step-number">1</span> Create main function and user database</h4>
+                <p>Start with the main function and create a dictionary to store users:</p>
+                <pre><code>def login_system():
+    # Simple user database
+    users = {
+        'admin': 'admin123',
+        'student': 'python123',
+        'user1': 'password1'
+    }</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">2</span> Create main menu and display options</h4>
+                <p>Add the program title and create the main menu loop:</p>
+                <pre><code>    print("=== LOGIN SYSTEM ===")
+    
+    while True:
+        print("\n1. Login")
+        print("2. Register")
+        print("3. Exit")
+        
+        choice = input("\nEnter your choice: ")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">3</span> Implement login functionality</h4>
+                <p>Add the code for option 1 - user login:</p>
+                <pre><code>        if choice == '1':
+            # Login process
+            username = input("Enter username: ")
+            password = input("Enter password: ")
+            
+            if username in users and users[username] == password:
+                print(f"Login successful! Welcome {username}")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">4</span> Add user menu after successful login</h4>
+                <p>Create a nested loop for the menu that appears after login:</p>
+                <pre><code>                # Simple menu after login
+                while True:
+                    print("\n--- Main Menu ---")
+                    print("1. View Profile")
+                    print("2. Change Password")
+                    print("3. Logout")
+                    
+                    user_choice = input("Enter choice: ")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">5</span> Implement user menu options</h4>
+                <p>Add functionality for each user menu option:</p>
+                <pre><code>                    if user_choice == '1':
+                        print(f"Username: {username}")
+                    elif user_choice == '2':
+                        new_password = input("Enter new password: ")
+                        users[username] = new_password
+                        print("Password changed successfully!")
+                    elif user_choice == '3':
+                        print("Logged out successfully!")
+                        break
+                    else:
+                        print("Invalid choice!")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">6</span> Add registration functionality</h4>
+                <p>Implement option 2 - user registration:</p>
+                <pre><code>        elif choice == '2':
+            # Registration process
+            new_username = input("Enter new username: ")
+            
+            if new_username in users:
+                print("Username already exists!")
+            else:
+                new_password = input("Enter password: ")
+                confirm_password = input("Confirm password: ")
+                
+                if new_password == confirm_password:
+                    users[new_username] = new_password
+                    print("Registration successful!")
+                else:
+                    print("Passwords do not match!")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">7</span> Complete the main loop</h4>
+                <p>Add the exit option and error handling:</p>
+                <pre><code>        elif choice == '3':
+            print("Goodbye!")
+            break
+            
+        else:
+            print("Invalid choice! Please try again.")
+
+# Run the login system
+login_system()</code></pre>
+            </div>
+            
+            <div class="tip-box">
+                <div class="tip-title">💡 Testing Tips:</div>
+                <ul>
+                    <li>Test login with correct username/password</li>
+                    <li>Test login with wrong credentials</li>
+                    <li>Register a new user and then login with it</li>
+                    <li>Try to register with existing username</li>
+                    <li>Test password change functionality</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Project 3: Important Dates Reminder -->
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h2 class="project-title">3. Important Dates Reminder</h2>
+            </div>
+            
+            <p><strong>Objective:</strong> Create a system to store and remind about important dates.</p>
+            
+            <div class="concepts-used">
+                <span class="concept-tag">Lists of Dictionaries</span>
+                <span class="concept-tag">Loops</span>
+                <span class="concept-tag">Conditional Statements</span>
+                <span class="concept-tag">Input/Output</span>
+            </div>
+
+            <h3><i class="fas fa-list-ol"></i> Step-by-Step Instructions:</h3>
+            
+            <div class="step">
+                <h4><span class="step-number">1</span> Create main function and sample data</h4>
+                <p>Start with the main function and some sample dates in a list of dictionaries:</p>
+                <pre><code>def date_reminder():
+    # Sample important dates
+    important_dates = [
+        {"date": "2024-12-25", "event": "Christmas", "type": "Holiday"},
+        {"date": "2024-09-15", "event": "Project Submission", "type": "Academic"},
+        {"date": "2024-08-15", "event": "Independence Day", "type": "Holiday"}
+    ]</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">2</span> Create main menu</h4>
+                <p>Add the program title and main menu loop:</p>
+                <pre><code>    print("=== DATE REMINDER ===")
+    
+    while True:
+        print("\n1. Add New Date")
+        print("2. View All Dates")
+        print("3. Check Today's Events")
+        print("4. Exit")
+        
+        choice = input("\nEnter your choice: ")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">3</span> Implement "Add New Date" functionality</h4>
+                <p>Add code for option 1 - adding new dates:</p>
+                <pre><code>        if choice == '1':
+            # Add new date
+            new_date = input("Enter date (YYYY-MM-DD): ")
+            new_event = input("Enter event name: ")
+            event_type = input("Enter event type: ")
+            
+            important_dates.append({
+                "date": new_date,
+                "event": new_event,
+                "type": event_type
+            })
+            print("Date added successfully!")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">4</span> Implement "View All Dates" functionality</h4>
+                <p>Add code for option 2 - displaying all dates:</p>
+                <pre><code>        elif choice == '2':
+            # View all dates
+            if not important_dates:
+                print("No dates added yet!")
+            else:
+                print("\nYour Important Dates:")
+                for i, date_item in enumerate(important_dates, 1):
+                    print(f"{i}. {date_item['date']} - {date_item['event']} ({date_item['type']})")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">5</span> Implement "Check Events" functionality</h4>
+                <p>Add code for option 3 - checking events on specific date:</p>
+                <pre><code>        elif choice == '3':
+            # Check today's events (simplified)
+            check_date = input("Enter date to check (YYYY-MM-DD): ")
+            found_events = []
+            
+            for date_item in important_dates:
+                if date_item['date'] == check_date:
+                    found_events.append(date_item)
+            
+            if found_events:
+                print(f"\nEvents on {check_date}:")
+                for event in found_events:
+                    print(f"- {event['event']} ({event['type']})")
+            else:
+                print(f"No events found on {check_date}")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">6</span> Complete the main loop</h4>
+                <p>Add the exit option and error handling:</p>
+                <pre><code>        elif choice == '4':
+            print("Goodbye! Don't forget your important dates!")
+            break
+            
+        else:
+            print("Invalid choice! Please try again.")
+
+# Run the date reminder
+date_reminder()</code></pre>
+            </div>
+            
+            <div class="tip-box">
+                <div class="tip-title">💡 Testing Tips:</div>
+                <ul>
+                    <li>Add a new date and verify it appears in the list</li>
+                    <li>Check events on existing dates like "2024-12-25"</li>
+                    <li>Check events on dates with no events</li>
+                    <li>View all dates to see the complete list</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Project 4: To-Do List Application -->
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h2 class="project-title">4. To-Do List Application</h2>
+            </div>
+            
+            <p><strong>Objective:</strong> Create a simple to-do list where users can add, view, and remove tasks.</p>
+            
+            <div class="concepts-used">
+                <span class="concept-tag">Lists of Dictionaries</span>
+                <span class="concept-tag">Loops</span>
+                <span class="concept-tag">Conditional Statements</span>
+                <span class="concept-tag">Input Validation</span>
+            </div>
+
+            <h3><i class="fas fa-list-ol"></i> Step-by-Step Instructions:</h3>
+            
+            <div class="step">
+                <h4><span class="step-number">1</span> Create main function and empty task list</h4>
+                <p>Start with the main function and initialize an empty list for tasks:</p>
+                <pre><code>def todo_list():
+    # Initialize empty to-do list
+    tasks = []</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">2</span> Create main menu</h4>
+                <p>Add the program title and main menu loop:</p>
+                <pre><code>    print("=== TO-DO LIST ===")
+    
+    while True:
+        print("\n1. Add Task")
+        print("2. View Tasks")
+        print("3. Mark Complete")
+        print("4. Remove Task")
+        print("5. Exit")
+        
+        choice = input("\nEnter your choice: ")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">3</span> Implement "Add Task" functionality</h4>
+                <p>Add code for option 1 - adding new tasks:</p>
+                <pre><code>        if choice == '1':
+            # Add new task
+            new_task = input("Enter new task: ")
+            if new_task.strip():  # Check if task is not empty
+                tasks.append({"task": new_task, "completed": False})
+                print("Task added successfully!")
+            else:
+                print("Task cannot be empty!")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">4</span> Implement "View Tasks" functionality</h4>
+                <p>Add code for option 2 - displaying all tasks:</p>
+                <pre><code>        elif choice == '2':
+            # View all tasks
+            if not tasks:
+                print("No tasks in your list!")
+            else:
+                print("\nYour Tasks:")
+                for i, task in enumerate(tasks, 1):
+                    status = "✓" if task["completed"] else " "
+                    print(f"{i}. [{status}] {task['task']}")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">5</span> Implement "Mark Complete" functionality</h4>
+                <p>Add code for option 3 - marking tasks as complete:</p>
+                <pre><code>        elif choice == '3':
+            # Mark task as complete
+            if not tasks:
+                print("No tasks to mark complete!")
+            else:
+                # Show tasks first
+                print("\nYour Tasks:")
+                for i, task in enumerate(tasks, 1):
+                    status = "✓" if task["completed"] else " "
+                    print(f"{i}. [{status}] {task['task']}")
+                
+                task_input = input("\nEnter task number to mark complete: ")
+                if task_input.isdigit():
+                    task_num = int(task_input)
+                    if 1 <= task_num <= len(tasks):
+                        tasks[task_num-1]["completed"] = True
+                        print("Task marked as complete!")
+                    else:
+                        print("Invalid task number!")
+                else:
+                    print("Please enter a valid number!")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">6</span> Implement "Remove Task" functionality</h4>
+                <p>Add code for option 4 - removing tasks:</p>
+                <pre><code>        elif choice == '4':
+            # Remove task
+            if not tasks:
+                print("No tasks to remove!")
+            else:
+                # Show tasks first
+                print("\nYour Tasks:")
+                for i, task in enumerate(tasks, 1):
+                    status = "✓" if task["completed"] else " "
+                    print(f"{i}. [{status}] {task['task']}")
+                
+                task_input = input("\nEnter task number to remove: ")
+                if task_input.isdigit():
+                    task_num = int(task_input)
+                    if 1 <= task_num <= len(tasks):
+                        removed_task = tasks.pop(task_num-1)
+                        print(f"Task '{removed_task['task']}' removed!")
+                    else:
+                        print("Invalid task number!")
+                else:
+                    print("Please enter a valid number!")</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4><span class="step-number">7</span> Complete the main loop</h4>
+                <p>Add the exit option and error handling:</p>
+                <pre><code>        elif choice == '5':
+            print("Goodbye! Stay productive!")
+            break
+            
+        else:
+            print("Invalid choice! Please try again.")
+
+# Run the to-do list
+todo_list()</code></pre>
+            </div>
+            
+            <div class="tip-box">
+                <div class="tip-title">💡 Testing Tips:</div>
+                <ul>
+                    <li>Add multiple tasks and view them</li>
+                    <li>Mark tasks as complete and verify the checkmark appears</li>
+                    <li>Remove tasks and verify they disappear from the list</li>
+                    <li>Try to remove/mark complete with invalid task numbers</li>
+                    <li>Try adding empty tasks</li>
+                </ul>
+            </div>
+        </div>
+
+     
+    </div>
+</body>
+</html>
